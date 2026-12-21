@@ -319,7 +319,7 @@ public class RecorderService extends Service implements ShakeEventManager.ShakeL
         /* Create a new virtual display with the actual default display
                  * and pass it on to MediaRecorder to start recording */
         mVirtualDisplay = createVirtualDisplay();
-        InternalAudioHelper.tryInitHook(this, mMediaProjection);
+
         try {
             mMediaRecorder.start();
             startInternalAudioCaptureIfNeeded();
@@ -395,7 +395,7 @@ public class RecorderService extends Service implements ShakeEventManager.ShakeL
                 DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
                 mMediaRecorder.getSurface(), null /*Callbacks*/, null
                 /*Handler*/);
-        InternalAudioHelper.tryInitHook(this, mMediaProjection);
+
     }
 
     /* Initialize MediaRecorder with desired default values and values set by user. Everything is
