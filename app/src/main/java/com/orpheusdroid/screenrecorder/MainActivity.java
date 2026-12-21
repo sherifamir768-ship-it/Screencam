@@ -58,6 +58,7 @@ import java.util.List;
 
 import ly.count.android.sdk.Countly;
 import ly.count.android.sdk.DeviceId;
+import ly.count.android.sdk.Countly;
 
 /**
  * <p>
