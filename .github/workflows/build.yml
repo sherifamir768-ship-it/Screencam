@@ -9,9 +9,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
       - name: Build Debug APK
-        run: chmod +x gradlew && ./gradlew assembleFdroidDebug
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleFdroidDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: screenrecorder-apk
