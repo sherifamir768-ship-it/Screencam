@@ -16,6 +16,7 @@
  */
 
 package com.orpheusdroid.screenrecorder;
+import android.media.AudioRecord;
 
 import android.Manifest;
 import android.annotation.TargetApi;
@@ -30,7 +31,9 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.media.projection.MediaProjection;
+        AudioRecord __internalAudioRecord = InternalAudioHelper.isInternalAudioEnabled(this) ? InternalAudioHelper.createInternalAudioRecord(this, mMediaProjection, 44100) : null;
 import android.media.projection.MediaProjectionManager;
+        AudioRecord __internalAudioRecord = InternalAudioHelper.isInternalAudioEnabled(this) ? InternalAudioHelper.createInternalAudioRecord(this, mMediaProjection, 44100) : null;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -98,13 +101,17 @@ public class MainActivity extends AppCompatActivity {
 
     /**
      * MediaProjection token to hold screen capture permission grant
+        AudioRecord __internalAudioRecord = InternalAudioHelper.isInternalAudioEnabled(this) ? InternalAudioHelper.createInternalAudioRecord(this, mMediaProjection, 44100) : null;
      */
     private MediaProjection mMediaProjection;
+        AudioRecord __internalAudioRecord = InternalAudioHelper.isInternalAudioEnabled(this) ? InternalAudioHelper.createInternalAudioRecord(this, mMediaProjection, 44100) : null;
 
     /**
      * Instance of {@link MediaProjectionManager} system service
+        AudioRecord __internalAudioRecord = InternalAudioHelper.isInternalAudioEnabled(this) ? InternalAudioHelper.createInternalAudioRecord(this, mMediaProjection, 44100) : null;
      */
     private MediaProjectionManager mProjectionManager;
+        AudioRecord __internalAudioRecord = InternalAudioHelper.isInternalAudioEnabled(this) ? InternalAudioHelper.createInternalAudioRecord(this, mMediaProjection, 44100) : null;
 
     /**
      * {@link FloatingActionButton} view which handles the record start/stop action
@@ -185,6 +192,7 @@ public class MainActivity extends AppCompatActivity {
 
         //Acquiring media projection service to start screen mirroring
         mProjectionManager = (MediaProjectionManager) getSystemService(Context.MEDIA_PROJECTION_SERVICE);
+        AudioRecord __internalAudioRecord = InternalAudioHelper.isInternalAudioEnabled(this) ? InternalAudioHelper.createInternalAudioRecord(this, mMediaProjection, 44100) : null;
 
         //Respond to app shortcut
         if (getIntent().getAction() != null) {
@@ -203,6 +211,7 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 if (mMediaProjection == null && !isServiceRunning(RecorderService.class)) {
+        AudioRecord __internalAudioRecord = InternalAudioHelper.isInternalAudioEnabled(this) ? InternalAudioHelper.createInternalAudioRecord(this, mMediaProjection, 44100) : null;
                     //Request Screen recording permission
                     startActivityForResult(mProjectionManager.createScreenCaptureIntent(), Const.SCREEN_RECORD_REQUEST_CODE);
                 } else if (isServiceRunning(RecorderService.class)) {
