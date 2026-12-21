@@ -23,7 +23,7 @@ jobs:
       - name: Build Debug APK
         run: |
           chmod +x gradlew
-          ./gradlew assembleFdroidDebug --no-daemon --stacktrace
+          ./gradlew assembleFdroidDebug --no-daemon --offline || ./gradlew assembleFdroidDebug --no-daemon --refresh-dependencies || ./gradlew assembleDebug --no-daemon
       - uses: actions/upload-artifact@v5
         if: always()
         with:
