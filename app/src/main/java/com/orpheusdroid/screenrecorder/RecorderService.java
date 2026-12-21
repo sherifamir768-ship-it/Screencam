@@ -39,9 +39,7 @@ import android.hardware.display.VirtualDisplay;
 import android.media.MediaRecorder;
 import android.media.MediaScannerConnection;
 import android.media.projection.MediaProjection;
-        AudioRecord __internalAudioRecord = InternalAudioHelper.isInternalAudioEnabled(this) ? InternalAudioHelper.createInternalAudioRecord(this, mMediaProjection, 44100) : null;
 import android.media.projection.MediaProjectionManager;
-        AudioRecord __internalAudioRecord = InternalAudioHelper.isInternalAudioEnabled(this) ? InternalAudioHelper.createInternalAudioRecord(this, mMediaProjection, 44100) : null;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Environment;
@@ -132,10 +130,8 @@ public class RecorderService extends Service implements ShakeEventManager.ShakeL
     private SharedPreferences prefs;
     private WindowManager window;
     private MediaProjection mMediaProjection;
-        AudioRecord __internalAudioRecord = InternalAudioHelper.isInternalAudioEnabled(this) ? InternalAudioHelper.createInternalAudioRecord(this, mMediaProjection, 44100) : null;
     private VirtualDisplay mVirtualDisplay;
     private MediaProjectionCallback mMediaProjectionCallback;
-        AudioRecord __internalAudioRecord = InternalAudioHelper.isInternalAudioEnabled(this) ? InternalAudioHelper.createInternalAudioRecord(this, mMediaProjection, 44100) : null;
     private MediaRecorder mMediaRecorder;
     private InternalAudioCapture internalAudioCapture;
     private boolean useInternalAudioOnly = true;
@@ -313,22 +309,17 @@ public class RecorderService extends Service implements ShakeEventManager.ShakeL
         initRecorder();
 
         //Set Callback for MediaProjection
-        AudioRecord __internalAudioRecord = InternalAudioHelper.isInternalAudioEnabled(this) ? InternalAudioHelper.createInternalAudioRecord(this, mMediaProjection, 44100) : null;
         mMediaProjectionCallback = new MediaProjectionCallback();
-        AudioRecord __internalAudioRecord = InternalAudioHelper.isInternalAudioEnabled(this) ? InternalAudioHelper.createInternalAudioRecord(this, mMediaProjection, 44100) : null;
         MediaProjectionManager mProjectionManager = (MediaProjectionManager) getSystemService(Context.MEDIA_PROJECTION_SERVICE);
-        AudioRecord __internalAudioRecord = InternalAudioHelper.isInternalAudioEnabled(this) ? InternalAudioHelper.createInternalAudioRecord(this, mMediaProjection, 44100) : null;
 
         //Initialize MediaProjection using data received from Intent
-        AudioRecord __internalAudioRecord = InternalAudioHelper.isInternalAudioEnabled(this) ? InternalAudioHelper.createInternalAudioRecord(this, mMediaProjection, 44100) : null;
         mMediaProjection = mProjectionManager.getMediaProjection(result, data);
-        AudioRecord __internalAudioRecord = InternalAudioHelper.isInternalAudioEnabled(this) ? InternalAudioHelper.createInternalAudioRecord(this, mMediaProjection, 44100) : null;
         mMediaProjection.registerCallback(mMediaProjectionCallback, null);
-        AudioRecord __internalAudioRecord = InternalAudioHelper.isInternalAudioEnabled(this) ? InternalAudioHelper.createInternalAudioRecord(this, mMediaProjection, 44100) : null;
 
         /* Create a new virtual display with the actual default display
                  * and pass it on to MediaRecorder to start recording */
         mVirtualDisplay = createVirtualDisplay();
+        InternalAudioHelper.tryInitHook(this, mMediaProjection);
         try {
             mMediaRecorder.start();
             startInternalAudioCaptureIfNeeded();
@@ -381,13 +372,11 @@ public class RecorderService extends Service implements ShakeEventManager.ShakeL
 
     private void startInternalAudioCaptureIfNeeded() {
         if (useInternalAudioOnly && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && mMediaProjection != null) {
-        AudioRecord __internalAudioRecord = InternalAudioHelper.isInternalAudioEnabled(this) ? InternalAudioHelper.createInternalAudioRecord(this, mMediaProjection, 44100) : null;
             if (internalAudioCapture == null) {
                 File cacheDir = getExternalCacheDir() != null ? getExternalCacheDir() : getCacheDir();
                 File pcmFile = new File(cacheDir, "internal_audio_" + System.currentTimeMillis() + ".pcm");
                 internalAudioCapture = new InternalAudioCapture();
                 internalAudioCapture.start(mMediaProjection, pcmFile);
-        AudioRecord __internalAudioRecord = InternalAudioHelper.isInternalAudioEnabled(this) ? InternalAudioHelper.createInternalAudioRecord(this, mMediaProjection, 44100) : null;
             }
         }
     }
@@ -402,11 +391,11 @@ public class RecorderService extends Service implements ShakeEventManager.ShakeL
     //Virtual display created by mirroring the actual physical display
     private VirtualDisplay createVirtualDisplay() {
         return mMediaProjection.createVirtualDisplay("MainActivity",
-        AudioRecord __internalAudioRecord = InternalAudioHelper.isInternalAudioEnabled(this) ? InternalAudioHelper.createInternalAudioRecord(this, mMediaProjection, 44100) : null;
                 WIDTH, HEIGHT, DENSITY_DPI,
                 DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
                 mMediaRecorder.getSurface(), null /*Callbacks*/, null
                 /*Handler*/);
+        InternalAudioHelper.tryInitHook(this, mMediaProjection);
     }
 
     /* Initialize MediaRecorder with desired default values and values set by user. Everything is
@@ -609,13 +598,11 @@ public class RecorderService extends Service implements ShakeEventManager.ShakeL
 
     //Stop and destroy all the objects used for screen recording
     private void destroyMediaProjection() {
-        AudioRecord __internalAudioRecord = InternalAudioHelper.isInternalAudioEnabled(this) ? InternalAudioHelper.createInternalAudioRecord(this, mMediaProjection, 44100) : null;
         stopInternalAudioCapture();
         try {
             mMediaRecorder.stop();
             indexFile();
             Log.i(Const.TAG, "MediaProjection Stopped");
-        AudioRecord __internalAudioRecord = InternalAudioHelper.isInternalAudioEnabled(this) ? InternalAudioHelper.createInternalAudioRecord(this, mMediaProjection, 44100) : null;
         } catch (RuntimeException e) {
             Log.e(Const.TAG, "Fatal exception! Destroying media projection failed." + "\n" + e.getMessage());
             if (new File(SAVEPATH).delete())
@@ -626,13 +613,9 @@ public class RecorderService extends Service implements ShakeEventManager.ShakeL
             mVirtualDisplay.release();
             mMediaRecorder.release();
             if (mMediaProjection != null) {
-        AudioRecord __internalAudioRecord = InternalAudioHelper.isInternalAudioEnabled(this) ? InternalAudioHelper.createInternalAudioRecord(this, mMediaProjection, 44100) : null;
                 mMediaProjection.unregisterCallback(mMediaProjectionCallback);
-        AudioRecord __internalAudioRecord = InternalAudioHelper.isInternalAudioEnabled(this) ? InternalAudioHelper.createInternalAudioRecord(this, mMediaProjection, 44100) : null;
                 mMediaProjection.stop();
-        AudioRecord __internalAudioRecord = InternalAudioHelper.isInternalAudioEnabled(this) ? InternalAudioHelper.createInternalAudioRecord(this, mMediaProjection, 44100) : null;
                 mMediaProjection = null;
-        AudioRecord __internalAudioRecord = InternalAudioHelper.isInternalAudioEnabled(this) ? InternalAudioHelper.createInternalAudioRecord(this, mMediaProjection, 44100) : null;
             }
         }
         isRecording = false;
@@ -668,7 +651,6 @@ public class RecorderService extends Service implements ShakeEventManager.ShakeL
             return;
         }
         destroyMediaProjection();
-        AudioRecord __internalAudioRecord = InternalAudioHelper.isInternalAudioEnabled(this) ? InternalAudioHelper.createInternalAudioRecord(this, mMediaProjection, 44100) : null;
     }
 
     @Override
@@ -695,7 +677,6 @@ public class RecorderService extends Service implements ShakeEventManager.ShakeL
     }
 
     private class MediaProjectionCallback extends MediaProjection.Callback {
-        AudioRecord __internalAudioRecord = InternalAudioHelper.isInternalAudioEnabled(this) ? InternalAudioHelper.createInternalAudioRecord(this, mMediaProjection, 44100) : null;
         @Override
         public void onStop() {
             Log.v(Const.TAG, "Recording Stopped");

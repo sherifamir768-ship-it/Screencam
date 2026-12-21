@@ -25,7 +25,6 @@ import android.media.AudioFormat;
 import android.media.AudioPlaybackCaptureConfiguration;
 import android.media.AudioRecord;
 import android.media.projection.MediaProjection;
-        AudioRecord __internalAudioRecord = InternalAudioHelper.isInternalAudioEnabled(this) ? InternalAudioHelper.createInternalAudioRecord(this, mMediaProjection, 44100) : null;
 import android.os.Build;
 
 import java.io.File;
@@ -45,7 +44,6 @@ public class InternalAudioCapture {
     private File outputPcmFile;
 
     public void start(MediaProjection projection, File outFile) {
-        AudioRecord __internalAudioRecord = InternalAudioHelper.isInternalAudioEnabled(this) ? InternalAudioHelper.createInternalAudioRecord(this, mMediaProjection, 44100) : null;
         if (projection == null || isRecording.get() || Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
             return;
         }
