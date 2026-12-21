@@ -8,13 +8,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
       - uses: android-actions/setup-android@v3
-      - name: Build Debug APK
+      - name: Check project and build
         run: |
+          ls -la
           chmod +x gradlew
           ./gradlew assembleFdroidDebug --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
